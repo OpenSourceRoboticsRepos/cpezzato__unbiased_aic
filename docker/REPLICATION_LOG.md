@@ -98,7 +98,8 @@ Default run (N=20 per row, 7m44s total):
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2022/repos/cpezzato__unbiased_aic
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/cpezzato__unbiased_aic.git
+cd cpezzato__unbiased_aic
 docker build --progress=plain -t osrr/cpezzato__unbiased_aic:demo .
 docker run --rm --name osrr_uaic -e ROS_DOMAIN_ID=45 osrr/cpezzato__unbiased_aic:demo                  # N=20 per row, ~8 min
 docker run --rm --name osrr_uaic -e ROS_DOMAIN_ID=45 -e N_SAMPLES=100 osrr/cpezzato__unbiased_aic:demo # paper's 100, ~37 min
