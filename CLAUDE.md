@@ -38,3 +38,10 @@ rosrun unbiased_aic test_controller.py
 2. **ROS** (`docker/demo.launch` + `docker/fake_panda.py`): the compiled C++ node, run through the upstream launch files, in closed loop with a decoupled 7-DOF gravity-compensated stand-in for the Panda at 1 kHz. A constant external load step is applied 4 s after the controller starts, and the holding error is checked over 30 s.
 
 Use `RUN_OCTAVE=0` or `RUN_ROS=0` to run only one part. ROS 1 runs its own master inside the container, so it is isolated from other containers.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/cpezzato__unbiased_aic:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/cpezzato__unbiased_aic:demo osrr/cpezzato__unbiased_aic:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
