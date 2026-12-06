@@ -10,17 +10,17 @@ ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/octave_demo.m, docker/run_matlab_sim.m, docker/octave_shims/random.m, docker/octave_shims/stepinfo.m, docker/fake_panda.py, docker/demo.launch
 base_image: ros:noetic-ros-base-focal
-gpu_required: no
+gpu_required: "no"
 data: bundled (matlab/randomized_data_{no_,}collision.mat, 100 randomized reaching tasks each)
 demo: GNU Octave runs the paper's 2-DOF MATLAB study (single blocked-arm run + Table I, AIC vs u-AIC, with/without collision); then the compiled ROS C++ controller node (AIC and u-AIC, upstream launch files/configs) holds a fake 1 kHz gravity-compensated 7-DOF Panda under a load step
 run_command: docker build --progress=plain -t osrr/cpezzato__unbiased_aic:demo . && docker run --rm --name osrr_uaic -e ROS_DOMAIN_ID=45 [-e N_SAMPLES=100] osrr/cpezzato__unbiased_aic:demo
 result: success
-result_detail: Table I reproduced in Octave with 100 tasks/row (AIC e_ss 2.6e-5, RMSE 0.0415; u-AIC 5.85e-3, 4.44e-4; AIC+coll os 43.90 %, RMSE 0.12; u-AIC+coll os 11.67 %, RMSE 4.92e-4 vs paper 43.90/11.65 %); blocked belief -0.305 vs paper -0.304; ROS u-AIC node holds pose under load (0.25 mrad); RESULT: PASS
+result_detail: "Table I reproduced in Octave with 100 tasks/row (AIC e_ss 2.6e-5, RMSE 0.0415; u-AIC 5.85e-3, 4.44e-4; AIC+coll os 43.90 %, RMSE 0.12; u-AIC+coll os 11.67 %, RMSE 4.92e-4 vs paper 43.90/11.65 %); blocked belief -0.305 vs paper -0.304; ROS u-AIC node holds pose under load (0.25 mrad); RESULT: PASS"
 fixes: catkin message-header race (build *_generate_messages_cpp first); Octave shims for random('norm') and stepinfo; driver strips clear all/graphics and sets isUnbiased/dataset/n_samples via text substitution; fake Panda plant replaces the franka_ros torque interface
 image_size: 2.64 GB
 build_minutes: 2
 work_minutes: 85
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
